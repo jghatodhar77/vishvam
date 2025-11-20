@@ -1,0 +1,87 @@
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Body Background */
+body {
+    background: #f7f7f7; /* light grey */
+    color: #222;
+}
+
+/* Center Container */
+.center-box {
+    width: 90%;
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+input:focus {
+    border-color: #cc0000; /* red highlight */
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    font-size: 17px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #d40000; /* pure red */
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #b30000; /* darker red */
+}
+
+/* Headings */
+h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #d40000; /* red */
+}
+
+/* Dashboard Containers */
+.dashboard-box {
+    width: 90%;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+}
+
+/* Panels */
+.panel-header {
+    background: #d40000; 
+    padding: 16px;
+    color: white;
+    font-size: 20px;
+    border-radius: 10px 10px 0 0;
+}
+
+.panel-body {
+    padding: 20px;
+}

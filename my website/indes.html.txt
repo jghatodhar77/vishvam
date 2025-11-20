@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishvam Company Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN BOX -->
+    <div class="login-container" id="loginBox">
+        <h1 class="title">Vishvam Company Portal</h1>
+
+        <input type="text" id="nameInput" placeholder="Enter Your Full Name">
+        <input type="text" id="sectionInput" placeholder="Enter Your Section (A/B/C/D)">
+        <input type="password" id="codeInput" placeholder="Enter Secret Code">
+
+        <button onclick="attemptLogin()">LOGIN</button>
+
+        <p class="note">Use your real name. False entries will be rejected.</p>
+    </div>
+
+
+    <!-- COMMANDER PANEL -->
+    <div class="panel commander-panel hidden" id="commanderPanel">
+        <h2>Commander Panel</h2>
+        <p>Welcome, Commander Ghatodhar.</p>
+
+        <button onclick="showPending()">View Pending Users</button>
+        <button onclick="logout()">Logout</button>
+
+        <div id="pendingList" class="pending hidden"></div>
+    </div>
+
+
+    <!-- USER DASHBOARD (Before Approval) -->
+    <div class="panel hidden" id="pendingApprovalPanel">
+        <h2>Request Submitted</h2>
+        <p>Your login request has been sent to the Commander for approval.</p>
+        <p>Please wait for verification.</p>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

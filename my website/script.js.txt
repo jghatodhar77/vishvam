@@ -1,0 +1,131 @@
+// ----- LOGIN SYSTEM -----
+const pendingUsers = [];  
+const approvedUsers = {};  
+
+// Commander secret code
+const COMMANDER_CODE = "9767";
+
+// User secret code
+const USER_CODE = "V100M";
+
+// Login function
+function login() {
+    const name = document.getElementById("name").value.trim();
+    const code = document.getElementById("secretCode").value.trim();
+    const section = document.getElementById("section").value.trim();
+
+    if(name === "" || code === "" || section === "") {
+        alert("Enter all details.");
+        return;
+    }
+
+    // Commander auto access
+    if(name === "Ghatodhar Jagilinki" && code === COMMANDER_CODE) {
+        localStorage.setItem("loggedUser", JSON.stringify({
+            name: name,
+            role: "Commander",
+            section: section,
+            rank: "Commander",
+            perDay: "Unlimited"
+        }));
+        window.location.href = "commander_panel.html";
+        return;
+    }
+
+    // Normal user login check
+    if(code === USER_CODE) {
+        // Check if user already approved
+        if(approvedUsers[name]) {
+            localStorage.setItem("loggedUser", JSON.stringify(approvedUsers[name]));
+            window.location.href = "dashboard.html";
+            return;
+        }
+
+        // Add to pending list
+        pendingUsers.push({
+            name: name,
+            section: section
+        });
+
+        alert("Your request was sent. Wait for commander approval.");
+        return;
+    }
+
+    alert("Incorrect secret code.");
+}
+
+
+// ----- COMMANDER PANEL FUNCTIONS -----
+
+// Load pending users
+function loadPending() {
+    const list = document.getElementById("pendingList");
+    list.innerHTML = "";
+
+    pendingUsers.forEach((user, index) => {
+        const item = document.createElement("div");
+        item.className = "pendingUser";
+
+        item.innerHTML = `
+            <p><strong>Name:</strong> ${user.name}</p>
+            <p><strong>Section:</strong> ${user.section}</p>
+
+            <button onclick="approveUser(${index})">Approve</button>
+            <button onclick="rejectUser(${index})">Reject</button>
+        `;
+
+        list.appendChild(item);
+    });
+}
+
+
+// Approve user (with typing)
+function approveUser(index) {
+    const user = pendingUsers[index];
+
+    const position = prompt("Enter position for " + user.name + ":");
+    const rank = prompt("Enter rank for " + user.name + ":");
+    const perDay = prompt("Enter Graphites per day for " + user.name + ":");
+
+    if(!position || !rank || !perDay) {
+        alert("All fields required.");
+        return;
+    }
+
+    approvedUsers[user.name] = {
+        name: user.name,
+        role: position,
+        rank: rank,
+        perDay: perDay,
+        section: user.section
+    };
+
+    pendingUsers.splice(index, 1);
+    alert("User approved successfully.");
+
+    loadPending();
+}
+
+// Reject user
+function rejectUser(index) {
+    pendingUsers.splice(index, 1);
+    alert("User rejected.");
+    loadPending();
+}
+
+
+// ----- DASHBOARD LOAD -----
+function loadDashboard() {
+    const user = JSON.parse(localStorage.getItem("loggedUser"));
+    if(!user) {
+        window.location.href = "index.html";
+        return;
+    }
+
+    document.getElementById("userName").innerText = user.name;
+    document.getElementById("userRole").innerText = user.role;
+    document.getElementById("userRank").innerText = user.rank;
+    document.getElementById("userGraphites").innerText = user.perDay;
+    document.getElementById("userSection").innerText = user.section;
+}
+
